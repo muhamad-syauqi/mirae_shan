@@ -1,6 +1,6 @@
 # Mirae.shan — Platform Undangan Pernikahan Digital
 
-Laravel 12 + Blade + Tailwind 4 + Alpine.js. Database MySQL (SQLite juga bisa untuk pengembangan).
+Laravel 13 + Blade + Tailwind 4 + Alpine.js. Database MySQL (SQLite juga bisa untuk pengembangan).
 Implementasi dari dokumen *Rancangan Fitur & Aktor* dan *Rancangan Implementasi Laravel*, dengan 16 tabel dan tampilan mengikuti desain Figma.
 
 ## Fitur
