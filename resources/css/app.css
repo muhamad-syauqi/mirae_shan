@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --color-forest-50: #eef3f0;
+    --color-forest-700: #24433e;
+    --color-forest-800: #1a342f;
+    --color-forest-900: #142a27;
+    --color-gold-100: #f2e9d8;
+    --color-gold-500: #c2a05a;
+    --color-gold-600: #96733a;
+    --color-gold-700: #7c5e2c;
+    --color-cream: #f9f5ed;
+}
+
+@layer base {
+    body { @apply bg-cream text-slate-800 antialiased; }
+    [x-cloak] { display: none !important; }
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 cursor-pointer; }
+@utility btn-gold { @apply btn bg-gold-600 text-white hover:bg-gold-700; }
+@utility btn-dark { @apply btn bg-forest-900 text-white hover:bg-forest-700; }
+@utility btn-outline { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+@utility btn-danger { @apply btn bg-white border border-red-200 text-red-600 hover:bg-red-50; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+@utility card { @apply rounded-xl border border-slate-200 bg-white; }
+@utility input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-gold-600 focus:outline-none focus:ring-2 focus:ring-gold-600/20; }
+@utility label { @apply mb-1 block text-xs font-semibold text-slate-600; }
+@utility badge { @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold; }
+@utility badge-green { @apply badge bg-emerald-50 text-emerald-700; }
+@utility badge-gray { @apply badge bg-slate-100 text-slate-600; }
+@utility badge-amber { @apply badge bg-amber-50 text-amber-700; }
+@utility badge-red { @apply badge bg-red-50 text-red-600; }
+@utility th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+@utility td { @apply px-4 py-3 text-sm; }
+
+/* Desain terbaru: berlaku di semua halaman customer & admin */
+@layer components {
+    main h1 { font-family: var(--font-serif); color: var(--color-forest-900) !important; }
+    main thead { background: var(--color-gold-100) !important; }
+    main .card { box-shadow: 0 4px 16px rgb(20 42 39 / 0.06); }
+}
