@@ -7,6 +7,7 @@ use App\Models\GuestQrCode;
 use App\Models\Invitation;
 use App\Models\ScanLog;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class CheckInService
@@ -16,11 +17,11 @@ class CheckInService
      *
      * @return array{result:string,message:string,guest:?Guest}
      */
-    public function scan(Invitation $invitation, string $value, User $by): array
+    public function scan(Invitation $invitation, string $value, User $by, ?Carbon $at = null): array
     {
         $value = $this->normalize($value);
 
-        return DB::transaction(function () use ($invitation, $value, $by) {
+        return DB::transaction(function () use ($invitation, $value, $by, $at) {
             $guest = $this->findGuest($invitation, $value);
 
             if (! $guest) {
@@ -42,7 +43,7 @@ class CheckInService
                 ];
             }
 
-            $guest->forceFill(['checked_in_at' => now()])->save();
+            $guest->forceFill(['checked_in_at' => $at ?? now()])->save();
             $this->log($invitation, $guest, $by, $value, 'success');
 
             return ['result' => 'success', 'message' => 'Check-in berhasil.', 'guest' => $guest];

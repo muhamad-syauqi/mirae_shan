@@ -93,6 +93,7 @@ Route::middleware(['auth', 'role:customer'])->prefix('app')->group(function () {
 // ---------- Scanner (petugas & pemilik) ----------
 Route::middleware(['auth', 'role:scanner,customer'])->prefix('scanner')->group(function () {
     Route::get('/', [ScannerController::class, 'index'])->name('scanner.index');
+    Route::get('/aplikasi', [ScannerController::class, 'download'])->name('scanner.download');
     Route::get('/{invitation}', [ScannerController::class, 'show'])->name('scanner.show');
     Route::post('/{invitation}/scan', [ScannerController::class, 'scan'])->name('scanner.scan');
 });

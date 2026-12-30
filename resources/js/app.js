@@ -1,5 +1,6 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
+import { Html5Qrcode } from 'html5-qrcode';
 
 window.Alpine = Alpine;
 
@@ -104,9 +105,8 @@ Alpine.data('scanner', (url, init) => ({
     last: null,
     busy: false,
     camera: false,
-    supported: 'BarcodeDetector' in window,
     csrf: document.querySelector('meta[name="csrf-token"]').content,
-    stream: null,
+    reader: null,
 
     async submit(value) {
         value = (value || '').trim();
@@ -133,31 +133,23 @@ Alpine.data('scanner', (url, init) => ({
 
     async startCamera() {
         try {
-            this.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
             this.camera = true;
             await this.$nextTick();
-            const video = this.$refs.video;
-            video.srcObject = this.stream;
-            await video.play();
-            const detector = new BarcodeDetector({ formats: ['qr_code'] });
-            const tick = async () => {
-                if (!this.camera) return;
-                try {
-                    const codes = await detector.detect(video);
-                    if (codes.length) await this.submit(codes[0].rawValue);
-                } catch (e) { /* abaikan frame gagal */ }
-                requestAnimationFrame(tick);
-            };
-            tick();
+            this.reader = new Html5Qrcode(this.$refs.reader.id);
+            await this.reader.start(
+                { facingMode: 'environment' },
+                { fps: 10, qrbox: { width: 230, height: 230 } },
+                (text) => this.submit(text),
+            );
         } catch (e) {
             this.camera = false;
-            alert('Kamera tidak dapat diakses. Gunakan input manual.');
+            alert('Kamera tidak dapat diakses. Pastikan izin kamera aktif dan halaman dibuka lewat HTTPS atau localhost.');
         }
     },
 
-    stopCamera() {
+    async stopCamera() {
         this.camera = false;
-        if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+        if (this.reader?.isScanning) await this.reader.stop();
     },
 }));
 

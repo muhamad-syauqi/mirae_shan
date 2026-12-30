@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ScanController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/pair', [AuthController::class, 'pair'])->middleware('throttle:10,1');
+
 // REST API untuk aplikasi scanner WOScan.
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 

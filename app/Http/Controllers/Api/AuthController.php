@@ -4,11 +4,32 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Http\Controllers\ScannerController;
+use App\Models\Invitation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    /** Tukar kode dari halaman scanner dengan token yang hanya berlaku untuk satu undangan. */
+    public function pair(Request $request)
+    {
+        $data = $request->validate(['code' => ['required', 'string', 'max:64']]);
+        $pair = Cache::pull('pair:'.$data['code']);
+        $user = $pair ? User::find($pair['user']) : null;
+        $invitation = $pair ? Invitation::find($pair['invitation']) : null;
+
+        if (! $user || ! $user->is_active || ! $invitation || ! ScannerController::canScan($user, $invitation)) {
+            return response()->json(['message' => 'Kode sudah dipakai atau kedaluwarsa. Muat ulang halaman scanner.'], 422);
+        }
+
+        return response()->json([
+            'token' => $user->createToken('mirae-scan', ['scan', 'invitation:'.$invitation->id], now()->addDays(180))->plainTextToken,
+            'invitation' => ['id' => $invitation->id, 'title' => $invitation->title, 'wedding_date' => $invitation->wedding_date?->toDateString()],
+        ]);
+    }
+
     public function login(Request $request)
     {
         $data = $request->validate([
