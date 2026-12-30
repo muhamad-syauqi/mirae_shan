@@ -29,6 +29,7 @@
     <title>{{ $invitation->title }} — Undangan Pernikahan</title>
     <meta property="og:title" content="Undangan Pernikahan {{ $invitation->title }}">
     <meta property="og:description" content="{{ $config['hero']['tagline'] }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family={{ $fontQuery }}:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>

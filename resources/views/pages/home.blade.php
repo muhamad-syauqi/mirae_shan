@@ -4,7 +4,7 @@
 <section class="bg-gradient-to-b from-gold-100 to-cream">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
         <div>
-            <img src="{{ asset('images/logo-welcome.jpg') }}" alt="Mirae.shan" class="w-56 mix-blend-multiply">
+            <img src="{{ asset('images/brand/mirae-logo.png') }}" alt="Mirae.shan" class="w-72 max-w-full">
             <h1 class="mt-8 font-serif text-4xl italic leading-tight text-forest-900 md:text-5xl">Abadikan Momen Terindah Anda</h1>
             <p class="mt-5 max-w-md font-serif text-lg italic text-slate-700">Bersama Mirae.shan, setiap undangan menjadi lebih dari sekadar pesan, tetapi sebuah cerita cinta yang tak terlupakan.</p>
             <div class="mt-8 flex flex-wrap gap-3">
