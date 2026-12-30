@@ -36,6 +36,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware(['auth', 'role:customer'])->prefix('app')->group(function () {
     Route::get('/dashboard', [Customer\DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('/template', [Customer\TemplateController::class, 'index'])->name('my-templates.index');
+    Route::get('/template/{template:slug}', [Customer\TemplateController::class, 'show'])->name('my-templates.show');
     Route::get('/undangan', [Customer\InvitationController::class, 'index'])->name('invitations.index');
     Route::get('/undangan/baru', [Customer\InvitationController::class, 'create'])->name('invitations.create');
     Route::post('/undangan', [Customer\InvitationController::class, 'store'])->name('invitations.store');

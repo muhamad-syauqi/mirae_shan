@@ -19,7 +19,7 @@
         $menu = [
             ['Dashboard', 'dashboard', 'home', 'dashboard'],
             ['Undangan Saya', 'invitations.index', 'list', 'invitations.index|invitations.create|invitations.editor|invitations.package|staff.*|wishes.*'],
-            ['Template', 'templates.index', 'layout', 'templates.*'],
+            ['Template', 'my-templates.index', 'layout', 'my-templates.*'],
             ['Daftar Tamu', 'menu.guests', 'users', 'guests.*|menu.guests'],
             ['QR Code', 'menu.qr', 'qr', 'qr.*|menu.qr'],
             ['Statistik', 'menu.stats', 'chart', 'stats.*|menu.stats'],
