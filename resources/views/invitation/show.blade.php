@@ -24,12 +24,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon.png') }}">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $invitation->title }} — Undangan Pernikahan</title>
     <meta property="og:title" content="Undangan Pernikahan {{ $invitation->title }}">
     <meta property="og:description" content="{{ $config['hero']['tagline'] }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family={{ $fontQuery }}:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -69,17 +69,22 @@
         @if ($variant === 'modern' || $variant === 'minimalist') .card { border-radius: 4px; } .btn { border-radius: 4px; } @endif
         @if ($dark) section:not(.hero) { color: var(--surface); } .card { color: var(--ink); } @endif
     </style>
+    @include('invitation.partials.motion')
+    @includeIf('invitation.themes.'.$variant)
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
     @if (! empty($config['css']))<style>{!! str_replace('<', '', $config['css']) !!}</style>@endif
-<body>
+<body class="t-{{ $variant }}">
     @if ($preview)<div class="banner">Pratinjau — formulir RSVP dan buku tamu aktif setelah undangan dipublikasikan.</div>@endif
+    @include('invitation.partials.opening')
     <div class="wrap">
         @foreach ($config['sections'] as $s)
             @if ($s['enabled'])
                 @include('invitation.sections.'.$s['key'])
             @endif
         @endforeach
+        @include('invitation.partials.qr')
         <footer style="padding: 24px; text-align: center; font-size: 11px; opacity: .6;">Dibuat dengan Mirae.shan</footer>
     </div>
 
@@ -105,5 +110,8 @@
             if (a && b) b.addEventListener('click', function () { if (a.paused) { a.play(); b.textContent = '❚❚'; } else { a.pause(); b.textContent = '♪'; } });
         })();
     </script>
+    @include('invitation.partials.alive')
+    @include('invitation.partials.scene')
+    @include('invitation.partials.lightbox')
 </body>
 </html>

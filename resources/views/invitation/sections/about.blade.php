@@ -3,6 +3,7 @@
     <h2 style="margin-top: 8px; font-size: 28px;">Bismillah</h2>
     <div class="divider"></div>
     <p class="muted">{{ $config['about']['text'] }}</p>
+    @if ($photos->count())<div class="duo">@foreach ($photos->take(2) as $p)<img src="{{ $p->url }}" alt="Foto mempelai" loading="lazy">@endforeach</div>@endif
     <div style="display: grid; gap: 14px; margin-top: 24px;">
         <div class="card">
             <h3 style="font-size: 22px;">{{ $invitation->groom_name }}</h3>
