@@ -1,7 +1,7 @@
 <section id="love_story">
-    <div class="eyebrow">{{ $config['love_story']['heading'] }}</div>
-    <h2 style="margin-top: 8px; font-size: 28px;">Perjalanan Kami</h2>
+    <h2 class="section-title">{{ ($config['headings']['about'] ?? '') ?: config('mirae_editor.'.($config['theme']['variant'] ?? 'classic').'.headings.about', 'Bismillah') }}</h2>
     <div class="divider"></div>
+    <p class="muted">{{ $config['love_story']['heading'] }}</p>
     <p class="muted">{{ $config['love_story']['intro'] }}</p>
     @if (count($config['love_story']['items']))
         <div class="timeline">

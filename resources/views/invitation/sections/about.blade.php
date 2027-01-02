@@ -1,6 +1,5 @@
 <section id="about">
-    <div class="eyebrow">Tentang Kami</div>
-    <h2 style="margin-top: 8px; font-size: 28px;">Bismillah</h2>
+    <h2 class="section-title">{{ ($config['headings']['about'] ?? '') ?: config('mirae_editor.'.($config['theme']['variant'] ?? 'classic').'.headings.about', 'Bismillah') }}</h2>
     <div class="divider"></div>
     <p class="muted">{{ $config['about']['text'] }}</p>
     @if ($photos->count())<div class="duo">@foreach ($photos->take(2) as $p)<img src="{{ $p->url }}" alt="Foto mempelai" loading="lazy">@endforeach</div>@endif

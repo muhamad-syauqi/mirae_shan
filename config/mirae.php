@@ -16,6 +16,14 @@ return [
 
     'swatches' => ['#A98538', '#9B3D52', '#14291F', '#3B5B8C', '#7A8F6A', '#4A3B35'],
 
+    // Rekening pembayaran paket. Gambar QRIS: simpan di public/images/qris.png.
+    'payment' => [
+        'bank' => 'Krom Bank',
+        'account_number' => '770004642727',
+        'account_name' => 'Susi Duri Kurniasari',
+        'qris' => 'images/qris.png',
+    ],
+
     'fonts' => ['Playfair Display', 'Cormorant Garamond', 'Lora', 'Montserrat', 'Dancing Script'],
 
     'categories' => [

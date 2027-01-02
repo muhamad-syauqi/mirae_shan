@@ -7,12 +7,32 @@ window.Alpine = Alpine;
 /** Editor visual undangan. State dikirim dari server sebagai JSON. */
 Alpine.data('editor', (state, urls) => ({
     ...state,
-    tab: 'konten',
+    view: 'form',
+    dirty: false,
     saving: false,
     toast: '',
     toastError: false,
     active: 'hero',
     csrf: document.querySelector('meta[name="csrf-token"]').content,
+
+    init() {
+        // Array kosong dari server harus jadi objek agar judul bisa diisi.
+        this.config.headings = { about: '', love_story: '', event: '', gallery: '', ...this.config.headings };
+        this.$nextTick(() => ['invitation', 'config', 'events'].forEach((k) => this.$watch(k, () => (this.dirty = true))));
+        window.addEventListener('beforeunload', (e) => { if (this.dirty) e.preventDefault(); });
+    },
+
+    go(key) {
+        this.active = key;
+        this.view = 'form';
+        this.scrollPreview();
+    },
+
+    scrollPreview() {
+        const win = this.$refs.preview?.contentWindow;
+        if (!win || this.active === 'design') return;
+        win.location.hash = this.active === 'countdown' ? 'countdown-section' : this.active;
+    },
 
     flash(msg, error = false) {
         this.toast = msg;
@@ -41,6 +61,7 @@ Alpine.data('editor', (state, urls) => ({
                 return false;
             }
             (body.events || []).forEach((e, i) => { if (this.events[i]) this.events[i].id = e.id; });
+            this.$nextTick(() => (this.dirty = false));
             this.flash('Perubahan disimpan.');
             this.reloadPreview();
             return true;
@@ -53,7 +74,10 @@ Alpine.data('editor', (state, urls) => ({
     },
 
     async publish() {
-        if (await this.save()) document.getElementById('publish-form').submit();
+        if (await this.save()) {
+            this.dirty = false;
+            document.getElementById('publish-form').submit();
+        }
     },
 
     move(i, d) {

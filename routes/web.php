@@ -101,9 +101,7 @@ Route::middleware(['auth', 'role:scanner,customer'])->prefix('scanner')->group(f
 // ---------- Admin ----------
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/templates/contoh', [Admin\TemplateController::class, 'sample'])->name('templates.sample');
-    Route::post('/templates/import', [Admin\TemplateController::class, 'import'])->name('templates.import');
-    Route::resource('templates', Admin\TemplateController::class)->except('show');
+    Route::resource('templates', Admin\TemplateController::class)->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('packages', Admin\PackageController::class)->except('show');
     Route::resource('faqs', Admin\FaqController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('/customer', [Admin\CustomerController::class, 'index'])->name('customers.index');

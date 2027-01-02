@@ -69,6 +69,13 @@
         @if ($variant === 'modern' || $variant === 'minimalist') .card { border-radius: 4px; } .btn { border-radius: 4px; } @endif
         @if ($dark) section:not(.hero) { color: var(--surface); } .card { color: var(--ink); } @endif
     </style>
+    <style>
+        .section-title { font-size: 30px; text-wrap: balance; }
+        .event-card { padding: 28px 22px; }
+        .event-card h3 { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+        .muted { text-wrap: pretty; }
+        input:focus-visible, textarea:focus-visible, select:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    </style>
     @include('invitation.partials.motion')
     @includeIf('invitation.themes.'.$variant)
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
